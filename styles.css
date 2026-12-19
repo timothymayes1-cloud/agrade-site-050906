@@ -80,6 +80,50 @@ body.site{background:var(--paper);color:var(--ink)}
 .foot a{color:var(--yellow)}
 .foot small{opacity:.75}
 
+/* one-pager: top menu links, alternating bands, sections */
+html{scroll-behavior:smooth}
+.nav>a{white-space:nowrap;color:var(--paper);font:600 1rem var(--body);padding:9px 12px;border-radius:4px;text-decoration:none}
+.nav>a:hover{background:rgba(255,255,255,.12)}
+.band-w{background:var(--paper)}
+.band-m{background:var(--mist)}
+.band-w .doc,.band-m .doc{width:100%;padding-block:clamp(36px,6vw,72px)}
+section.sec{scroll-margin-top:70px}
+.eyebrow{margin:0 0 -10px;color:var(--soft);font-weight:700;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase}
+.doc h3{margin:0;font:800 1.35rem/1.05 var(--display);text-transform:uppercase}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.svc{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:8px;align-content:start;scroll-margin-top:80px}
+.svc p{color:var(--soft);line-height:1.5}
+.more{font-weight:700;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--yellow);justify-self:start}
+.rows>div{scroll-margin-top:80px}
+.sub3{margin-top:8px!important;scroll-margin-top:80px}
+.grade{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;counter-reset:g}
+.grade li{counter-increment:g;background:var(--paper);border-radius:6px;padding:16px;display:grid;gap:4px;border:1.5px solid var(--line)}
+.grade li::before{content:counter(g);width:1.8em;height:1.8em;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:700;display:grid;place-items:center;margin-bottom:4px}
+.grade b{font:800 1.3rem/1 var(--display);text-transform:uppercase}
+.grade span{color:var(--soft);line-height:1.45}
+.chips{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;background:var(--paper)}
+.chips a{color:var(--navy);text-underline-offset:3px}
+.faq h3{font:700 1.05rem/1.3 var(--body);text-transform:none}
+.faq>div{padding:14px 0;border-bottom:1px solid var(--line)}
+.cta{background:var(--yellow);color:var(--navy);text-align:center;padding:clamp(36px,6vw,64px) 18px;display:grid;gap:12px;justify-items:center}
+.cta h2{margin:0;font:800 clamp(2rem,6vw,3.4rem)/1 var(--display);text-transform:uppercase}
+.cta p{margin:0;font-size:1.1rem;font-weight:600;max-width:46ch;line-height:1.45}
+.cta a:not(.btn){color:var(--navy);font-weight:800}
+.fcols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;margin-bottom:14px}
+.fco{display:grid;gap:6px;align-content:start}
+.fco b{color:var(--yellow);font:800 1.1rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.fco ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.fco ul a{color:var(--paper)}
+@media (max-width:760px){
+  .nav{gap:0}
+  .nav>a{padding:8px 6px;font-size:.8rem}
+  .fcols{grid-template-columns:1fr 1fr}
+  .fcols .fco:first-child{grid-column:1/-1}
+}
+@media (max-width:400px){.nav>a{padding:6px 4px;font-size:.74rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 /* funnel: one screen, no menu */
 body.funnel{height:100%;overflow:hidden}
 html:has(body.funnel){height:100%}
@@ -161,8 +205,8 @@ html.qm-open .fab{display:none}
   .menu,.dd:last-child .menu{left:12px;right:12px;min-width:0;margin-top:6px}
   .btn{padding:11px 16px;font-size:1.05rem}
   .fab{right:14px;bottom:14px;font-size:1.1rem;padding:14px 18px}
-  .qm{padding:0;place-items:stretch}
-  .qm .card{width:100%;min-height:100%;border-radius:0;padding:56px 18px 24px}
+  .qm{padding:12px}
+  .qm .card{width:100%;padding:44px 16px 16px}
   body.funnel .bar{justify-content:space-between}
   body.funnel .barnum{display:block;font-size:1.25rem}
   .top{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
@@ -182,3 +226,8 @@ html.qm-open .fab{display:none}
 }
 @media (max-width:760px) and (max-height:760px){.consent{font-size:.6rem}}
 @media (prefers-reduced-motion:reduce){.ddb svg{transition:none}}
+
+/* quote page: full-width background, form pops up in the middle */
+body.funnel .top{grid-template-columns:1fr;grid-template-rows:1fr}
+body.funnel .hero{align-items:flex-start}
+body.funnel .hero .btn{margin-top:4px}

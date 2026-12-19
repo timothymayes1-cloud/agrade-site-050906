@@ -16,6 +16,13 @@
   document.addEventListener('click',function(e){if(!e.target.closest('.dd'))closeMenus();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus();});
 
+  // one-pager: a link like /#faq lands on that section even after fonts and images shift the page
+  if(location.hash.length>1){
+    var jump=function(){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView({behavior:'instant'});};
+    jump();setTimeout(jump,400);window.addEventListener('load',jump);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(jump);
+  }
+
   // privacy panel (funnel)
   var legal=document.getElementById('legal'),lb=document.getElementById('legalbtn'),lx=document.getElementById('legalx');
   if(legal&&lb&&lx){
@@ -36,6 +43,7 @@
   function closeQ(){if(!qm||qm.hidden)return;qm.hidden=true;document.documentElement.classList.remove('qm-open');if(lastBtn)lastBtn.focus();}
   [].slice.call(document.querySelectorAll('[data-quote]')).forEach(function(a){a.addEventListener('click',openQ);});
   if(qm){
+    if(!qm.hidden)document.documentElement.classList.add('qm-open');
     qm.querySelector('.qx').addEventListener('click',closeQ);
     qm.addEventListener('click',function(e){if(e.target===qm)closeQ();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closeQ();});
