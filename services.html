@@ -12,7 +12,7 @@
 <meta property="og:title" content="Gutter, Soffit and Fascia Services in Brevard County | A-Grade Gutters">
 <meta property="og:description" content="Seamless gutter installation, soffit and fascia, replacements, gutter guards, and cleaning in Brevard County, FL.">
 <meta property="og:image" content="https://agradegutters.com/og-image.png">
-<meta property="og:image:alt" content="A-Grade Gutters: Gutters in 10 days. Text your address to 321-890-5152.">
+<meta property="og:image:alt" content="A-Grade Gutters: Gutters in 10 days. Free quotes: 321-890-5152.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10243E">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -66,26 +66,44 @@
 </header>
 <main><div class="doc">
   <h1>Services</h1>
-  <p class="lead">Every job is priced by the linear foot. Text your address and we call with pricing for every service.</p>
+  <p class="lead">Every job is priced by the linear foot. Ask for a free quote and we call with pricing for every service.</p>
   <div class="sec" id="seamless"><h2>Seamless gutter installation</h2><p>6-inch aluminum gutters with 3x4 downspouts, in white or black. Splash blocks are included.</p></div>
   <div class="sec" id="soffit-fascia"><h2>Soffit and fascia</h2><p>Vinyl soffit and aluminum fascia, in white or black.</p></div>
   <div class="sec" id="replacements"><h2>Replacements</h2><p>Replacement of soffit, fascia, and gutters.</p></div>
   <div class="sec" id="guards"><h2>Gutter guards</h2><p>Details coming soon. Ask us when we call with your pricing.</p></div>
   <div class="sec" id="cleaning"><h2>Gutter, soffit, and fascia cleaning</h2><p>Inside, outside, and a soffit and fascia wash, by hose and low-pressure soap wash.</p></div>
   <div class="sec" id="plans"><h2>Cleaning plans</h2><p>Cleaned twice a year.</p></div>
-  <p><a class="btn" href="quote">Send my address</a></p>
+  <p><a class="btn" href="quote" data-quote>Get a free quote</a></p>
 </div></main>
 <footer class="foot">
   <strong>A-Grade Gutters</strong>
-  <span>Gutter installation across Brevard County, Florida. Text your address to <a href="sms:+13218905152?&body=My%20address%20is%20">321-890-5152</a>.</span>
+  <span>Gutter installation across Brevard County, Florida. Call or text <a href="tel:+13218905152">321-890-5152</a>.</span>
   <span>agradegutters.com · <a href="mailto:office@agradegutters.com">office@agradegutters.com</a></span>
   <!-- LICENSE LINE: add the confirmed Florida contractor license number here before launch (required in contractor advertising) -->
   <small><a href="privacy">Privacy and texting terms</a></small>
 </footer>
-<div class="cta-bar" role="complementary" aria-label="Get a quote">
-  <div><p class="cta-t"><a href="sms:+13218905152?&body=My%20address%20is%20">Text your address to 321-890-5152</a></p><p class="cta-sub">We respond within 10 minutes.</p></div>
-  <a class="btn" href="quote">Send my address</a>
+<div class="qm" id="qm" role="dialog" aria-modal="true" aria-labelledby="qm-h" hidden>
+  <div class="card">
+    <button class="qx" type="button" aria-label="Close">&times;</button>
+    <h2 class="ct" id="qm-h">Get your free quote</h2>
+          <p class="sub">We respond within 10 minutes.</p>
+          <form class="lead" novalidate>
+            <div class="two">
+              <label class="f">First name<input name="first" type="text" autocomplete="given-name" required></label>
+              <label class="f">Last name<input name="last" type="text" autocomplete="family-name" required></label>
+            </div>
+            <label class="f">Home address<input name="addr" type="text" autocomplete="street-address" placeholder="Start typing your address" required></label>
+            <label class="f">Cell phone<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="(321) 555-0123" required></label>
+            <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent"><input name="consent" type="checkbox"><span>Yes, A-Grade Gutters may call or text me at this number about my gutter quote. Message and data rates may apply.</span></label>
+            <button class="go" type="submit">Get my free quote</button>
+            <p class="err" role="alert" aria-live="polite"></p>
+          </form>
+          <div class="sent" hidden><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#2f8f4e"/><path d="M22 39l11 11 21-23" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Sent</b><span>We respond within 10 minutes.</span></div>
+    <p class="qfine"><a href="privacy">Privacy and texting terms</a></p>
+  </div>
 </div>
+<a class="fab" href="quote" data-quote>Get a free quote</a>
 <script src="site.js" defer></script>
 </body>
 </html>
