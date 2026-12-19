@@ -1,5 +1,5 @@
 (function(){
-  var LEAD_URL="https://script.google.com/macros/s/AKfycbxyfJcOjTyG2iulcV7doPT8Psq18VtEox3opbEGZDbRq_0wKdwc9f8BL6AyBXkAbvsp/exec";
+  var LEAD_URL="https://script.google.com/macros/s/AKfycbxlWCHE38ESeZVEVt9TjtTl8Ww3TRz9gWNnhr75JfxsDWrLUdyzVW5j3339NAz62r1meQ/exec";
   var T0=Date.now();
 
   // dropdown menus (website pages)
@@ -28,6 +28,10 @@
   // lead form (funnel)
   var form=document.getElementById('lead'),err=document.getElementById('err');
   if(form){
+    // the team app's public connection settings, so the lead lands in Booking requests
+    var CFG=null,cs=document.createElement('script');
+    cs.src='https://team.agradegutters.com/config.js';cs.onload=function(){CFG=window.AGB_CONFIG||null;};
+    document.head.appendChild(cs);
     var sending=false;
     form.addEventListener('submit',function(e){
       e.preventDefault();
@@ -53,9 +57,18 @@
         err.textContent='Something went wrong. Text your address to 321-890-5152.';
       }
       if(LEAD_URL.indexOf('__')===0){fail();return;}
-      fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
-        .then(function(r){return r.json();})
-        .then(function(j){if(j&&j.ok){location.href='thank-you';}else{fail();}})
+      var saved=false;
+      var save=CFG?fetch(CFG.url+'/rest/v1/rpc/web_lead_add',{method:'POST',
+          headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},
+          body:JSON.stringify({p_address:addr,p_phone:digits,p_consent:body.consentText,p_source:body.qs||body.referrer||'',p_hp:body.hp,p_elapsed:body.elapsed})})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(j){if(j&&j.ok){saved=true;body.again=!!j.again;}},function(){}):Promise.resolve();
+      save.then(function(){
+          body.saved=saved;
+          return fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+            .then(function(r){return r.json();}).then(function(j){return !!(j&&j.ok);},function(){return false;});
+        })
+        .then(function(mailed){if(saved||mailed){location.href='thank-you';}else{fail();}})
         .catch(fail);
     });
   }
